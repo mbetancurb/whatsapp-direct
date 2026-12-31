@@ -20,12 +20,7 @@ jobs:
           package-manager-cache: false
       - uses: pnpm/action-setup@v6
       - name: Install dependencies
-        run: |
-          if [ -f pnpm-lock.yaml ]; then
-            pnpm install --frozen-lockfile
-          else
-            pnpm install --no-frozen-lockfile
-          fi
+        run: pnpm install --frozen-lockfile
       - run: pnpm run check
       - run: pnpm run build
       - uses: actions/upload-artifact@v7
