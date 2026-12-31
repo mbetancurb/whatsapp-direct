@@ -1,7 +1,8 @@
-/** Build-time SEO smoke check. No network requests or packages required. */
+/** Build-time HTML and SEO smoke check. No network requests or packages required. */
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { homeSeo, homeTitle, homeDescription, robotsText, sitemapXml } from '../src/lib/seo.ts';
+import { countryGroups, countries } from '../src/browser/phone.ts';
 
 const root = new URL('../dist/', import.meta.url);
 const read = (file, encoding = 'utf8') => readFile(new URL(file, root), encoding);
@@ -38,3 +39,12 @@ assert.equal(image.readUInt32BE(16), 1200);
 assert.equal(image.readUInt32BE(20), 630);
 assert.ok(image.length < 500_000, 'Keep the social card light');
 console.log('SEO smoke check passed: HTML, canonical, schema, share preview, sitemap, robots and 404.');
+
+const countrySelect = html.match(/<select\b[^>]*\bid=["']country["'][^>]*>([\s\S]*?)<\/select>/i);
+assert.ok(countrySelect, 'The country selector must be present');
+const labels = [...countrySelect[1].matchAll(/<optgroup\b[^>]*\blabel=["']([^"']+)["']/gi)].map(match => match[1]);
+assert.deepEqual(labels, countryGroups.map(group => group.label));
+const optionIds = [...countrySelect[1].matchAll(/<option\b[^>]*\bvalue=["']([^"']+)["']/gi)].map(match => match[1]);
+assert.deepEqual(optionIds, countries.map(country => country.id));
+assert.doesNotMatch(html, /id=["']custom-code(?:-row)?["']/i);
+console.log('Country selector smoke check passed: two groups, 42 countries, no manual code input.');

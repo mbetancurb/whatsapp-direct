@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { countryGroups, countryOptionLabel, customCountry } from '../browser/phone';
+import { countryGroups, countryOptionLabel } from '../browser/phone';
 import { homeSeo, homeTitle, homeDescription, siteName, socialImageAlt } from '../lib/seo';
 const seo = homeSeo(Astro.site);
 ---
@@ -60,15 +60,10 @@ const seo = homeSeo(Astro.site);
                   {group.countries.map(country => <option value={country.id} selected={country.id === 'CO'}>{countryOptionLabel(country)}</option>)}
                 </optgroup>
               ))}
-              <option value={customCountry.id}>{countryOptionLabel(customCountry)}</option>
             </select>
           </div>
           <span class="field-divider" aria-hidden="true"></span>
           <input id="phone" type="tel" inputmode="tel" maxlength="40" placeholder="300 123 4567" aria-describedby="error" autocomplete="off" />
-        </div>
-        <div id="custom-code-row" hidden class="custom-row">
-          <label for="custom-code" class="form-label">Indicativo internacional</label>
-          <input id="custom-code" type="text" inputmode="numeric" class="custom-input" maxlength="4" placeholder="+57" disabled />
         </div>
         <p id="error" class="field-error" role="alert" hidden></p>
         <button type="button" id="message-toggle" class="message-toggle flex items-center" aria-expanded="false" aria-controls="message-wrap">
@@ -93,7 +88,7 @@ const seo = homeSeo(Astro.site);
       <section class="search-content" aria-labelledby="how-title">
         <h2 id="how-title">Cómo enviar un WhatsApp sin guardar el número</h2>
         <ol class="how-steps">
-          <li>Selecciona el país o indicativo internacional de la persona.</li>
+          <li>Selecciona el país de la persona.</li>
           <li>Escribe o pega su número de teléfono. Directo elimina los espacios automáticamente. Si quieres, agrega un mensaje.</li>
           <li>Pulsa <strong>Abrir WhatsApp</strong> para iniciar el chat y enviar el mensaje desde WhatsApp.</li>
         </ol>
@@ -109,7 +104,7 @@ const seo = homeSeo(Astro.site);
           </details>
           <details>
             <summary>¿Puedo usar un número de otro país?</summary>
-            <p>Sí. Selecciona el país y pega el número con o sin su indicativo. Directo incluye los países de América, España y Reino Unido, entre otros. Si el país no aparece, utiliza la opción «Otro país» e introduce su indicativo internacional.</p>
+            <p>Sí. Selecciona el país y pega el número con o sin su indicativo. Directo incluye los 35 países de América y otras opciones como España, Reino Unido y Australia.</p>
           </details>
           <details>
             <summary>¿Es gratis y qué ocurre con mis datos?</summary>

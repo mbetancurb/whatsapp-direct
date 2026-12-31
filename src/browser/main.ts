@@ -9,8 +9,6 @@ function getElement<T extends HTMLElement>(id: string): T {
 const form = getElement<HTMLFormElement>('chat-form');
 const country = getElement<HTMLSelectElement>('country');
 const phone = getElement<HTMLInputElement>('phone');
-const customCode = getElement<HTMLInputElement>('custom-code');
-const customRow = getElement<HTMLDivElement>('custom-code-row');
 const countryDisplay = getElement<HTMLSpanElement>('country-display');
 const phoneField = getElement<HTMLDivElement>('phone-field');
 const toggle = getElement<HTMLButtonElement>('message-toggle');
@@ -23,18 +21,15 @@ function clearError(): void {
   error.hidden = true;
   error.textContent = '';
   phone.removeAttribute('aria-invalid');
-  customCode.removeAttribute('aria-invalid');
+  country.removeAttribute('aria-invalid');
   phoneField.classList.remove('invalid');
 }
 
 function updateCountry(): void {
   const selected = countries.find(({ id }) => id === country.value);
   if (!selected) return;
-  const isOther = selected.id === 'OTHER';
-  countryDisplay.textContent = isOther ? '🌐 Otro' : `${selected.flag} +${selected.code}`;
+  countryDisplay.textContent = `${selected.flag} +${selected.code}`;
   country.title = selected.name;
-  customRow.hidden = !isOther;
-  customCode.disabled = !isOther;
   phone.placeholder = selected.example || (selected.code === '1' && selected.areaCodes ? `${selected.areaCodes[0]} 555 0123` : 'Número de teléfono');
   clearError();
 }
@@ -56,7 +51,6 @@ phone.addEventListener('input', () => {
   }
   clearError();
 });
-customCode.addEventListener('input', clearError);
 message.addEventListener('input', clearError);
 
 toggle.addEventListener('click', () => {
@@ -71,9 +65,9 @@ toggle.addEventListener('click', () => {
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   clearError();
-  const result = validatePhone(phone.value, country.value, customCode.value);
+  const result = validatePhone(phone.value, country.value);
   if (!result.ok) {
-    const target = result.field === 'phone' ? phone : customCode.disabled ? country : customCode;
+    const target = result.field === 'phone' ? phone : country;
     target.setAttribute('aria-invalid', 'true');
     if (result.field === 'phone') phoneField.classList.add('invalid');
     error.textContent = result.error;

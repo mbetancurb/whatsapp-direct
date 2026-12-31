@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { americanCountries, americanTerritories, countries, countryOptionLabel, validatePhone, buildWhatsAppUrl, normalizePhoneInput } from '../src/browser/phone.ts';
+import { americanCountries, countryGroups, countries, countryOptionLabel, validatePhone, buildWhatsAppUrl, normalizePhoneInput } from '../src/browser/phone.ts';
 
-const valid = (raw, country, expected, code = '') =>
-  assert.deepEqual(validatePhone(raw, country, code), { ok: true, international: expected });
+const valid = (raw, country, expected) =>
+  assert.deepEqual(validatePhone(raw, country), { ok: true, international: expected });
 
 test('Colombia: local phone, whitespace and international paste', () => {
   valid('300 123 4567', 'CO', '573001234567');
@@ -55,18 +55,24 @@ test('all 35 countries of the Americas have their assigned country code', () => 
   };
   assert.deepEqual(Object.fromEntries(americanCountries.map(country => [country.id, country.code])), expected);
   assert.equal(americanCountries.length, 35);
-  assert.equal(americanTerritories.length, 20);
   assert.equal(new Set(countries.map(country => country.id)).size, countries.length);
   assert.equal(countries[0].id, 'CO');
-  assert.equal(countries.at(-1).id, 'OTHER');
 });
 
-test('every listed American country and territory accepts a complete national and international number', () => {
-  for (const country of [...americanCountries, ...americanTerritories]) {
+test('the selector contains exactly América and Otros países with all 42 supported countries', () => {
+  assert.deepEqual(countryGroups.map(group => group.label), ['América', 'Otros países']);
+  assert.deepEqual(countryGroups[1].countries.map(country => country.id), ['DE', 'AU', 'ES', 'FR', 'IT', 'PT', 'GB']);
+  assert.equal(countries.length, 42);
+  assert.deepEqual(countries, countryGroups.flatMap(group => group.countries));
+  assert.ok(countries.every(country => /^[1-9]\d{0,2}$/.test(country.code)));
+});
+
+test('every listed country accepts a complete national and international number', () => {
+  for (const country of countries) {
     const area = country.areaCodes?.[0] || (country.code === '1' ? '202' : '');
     const national = country.id === 'CO' ? '3001234567'
       : country.code === '1' ? area + '5550123'
-      : area + '2'.repeat(country.lengths[0] - area.length);
+      : area + '2'.repeat((country.lengths?.[0] ?? 9) - area.length);
     valid(national, country.id, country.code + national);
     valid('+' + country.code + ' ' + national, country.id, country.code + national);
     assert.equal(validatePhone('+' + country.code + national + '123456789012345', country.id).ok, false, country.id);
@@ -80,20 +86,14 @@ test('NANP: local numbers for single-area countries and overlay area codes', () 
   valid('001 242 555 0123', 'BS', '12425550123');
   for (const area of ['658', '876']) valid(area + '5550123', 'JM', '1' + area + '5550123');
   for (const area of ['809', '829', '849']) valid(area + '5550123', 'DO', '1' + area + '5550123');
-  for (const area of ['787', '939']) valid(area + '5550123', 'PR', '1' + area + '5550123');
   assert.equal(validatePhone('5550123', 'JM').ok, false);
   assert.equal(validatePhone('+1 242 555 0123', 'AG').ok, false);
   assert.equal(validatePhone('+1 555 0123', 'AG').ok, false);
   assert.equal(validatePhone('268 055 0123', 'AG').ok, false);
-  assert.match(countryOptionLabel(countries.find(country => country.id === 'PR')), /\+1 787 \/ 939/);
+  assert.match(countryOptionLabel(countries.find(country => country.id === 'DO')), /\+1 809 \/ 829 \/ 849/);
 });
 
-test('distinct plans in the Caribbean and new country-specific lengths', () => {
-  valid('6123456', 'CW', '59996123456');
-  valid('+599 9 6123456', 'CW', '59996123456');
-  valid('7171234', 'BQ', '5997171234');
-  assert.equal(validatePhone('7171234', 'CW').ok, true); // local number with the unambiguous Curaçao area code
-  assert.equal(validatePhone('+599 7171234', 'CW').ok, false);
+test('country-specific lengths in the Caribbean and Central and South America', () => {
   valid('51234567', 'CU', '5351234567');
   valid('6123456', 'BZ', '5016123456');
   valid('6123456', 'GY', '5926123456');
@@ -111,12 +111,11 @@ test('Spain and UK: country codes, normal lengths and UK domestic zero', () => {
   assert.equal(validatePhone('7700', 'GB').ok, false);
 });
 
-test('custom country validates structural limits', () => {
-  valid('123456789', 'OTHER', '81123456789', '+81');
-  assert.equal(validatePhone('123456789', 'OTHER', '0').ok, false);
-  assert.equal(validatePhone('123456789012345', 'OTHER', '81').ok, false);
-  assert.equal(validatePhone('123456789', 'OTHER', '1234').ok, false);
-  assert.equal(validatePhone('123456789', 'UNKNOWN').ok, false);
+test('removed territory identifiers and manual country option cannot be selected', () => {
+  for (const id of ['AI', 'AW', 'BM', 'BQ', 'CW', 'GL', 'GP', 'GF', 'KY', 'FK', 'TC', 'VG', 'VI', 'MQ', 'MS', 'PR', 'BL', 'MF', 'SX', 'PM', 'OTHER', 'UNKNOWN', '']) {
+    assert.equal(countries.some(country => country.id === id), false, id);
+    assert.deepEqual(validatePhone('123456789', id), { ok: false, error: 'Selecciona un país.', field: 'country' }, id);
+  }
 });
 
 test('fixed WhatsApp origin and encoded optional message', () => {
