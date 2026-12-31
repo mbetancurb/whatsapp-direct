@@ -31,7 +31,9 @@ Production is deployed automatically by Cloudflare Workers Builds on pushes to t
 
 ## Validation and privacy
 
-The validation functions in `src/browser/phone.ts` use a maintained list of common country codes and national-length rules, with a custom country-code option. They perform structural checks and enforce the 15-digit international limit. They cannot tell whether a number is assigned or has an active WhatsApp account. The country list can be extended without any dependency changes.
+The validation functions in `src/browser/phone.ts` cover all 35 sovereign countries of the Americas, 20 American territories, Spain, the United Kingdom, and previously supported international choices, with a custom country-code option. Country codes and ordinary telephone lengths are based on [ITU national numbering plans](https://www.itu.int/ITU-T/inr/nnp/) and [NANPA area codes](https://www.nanpa.com/resources/area-code-map/territories). Shared +1 and +599 numbering zones are distinguished by area code where specified; a local subscriber number is expanded only when the area is unambiguous. UK domestic numbers may include the leading zero.
+
+These are structural checks, not a complete allocation database, and enforce the 15-digit international limit. They cannot tell whether a number is assigned or has an active WhatsApp account. The country list can be extended without any dependency changes.
 
 Only clicking “Abrir WhatsApp” navigates to the official `https://wa.me/` click-to-chat URL, with optional URL-encoded text. Phone numbers and messages are not persisted or sent to this website's server. Once users navigate to WhatsApp, WhatsApp receives and processes the number/message according to its own terms.
 

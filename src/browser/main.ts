@@ -35,7 +35,7 @@ function updateCountry(): void {
   country.title = selected.name;
   customRow.hidden = !isOther;
   customCode.disabled = !isOther;
-  phone.placeholder = selected.example || 'Número de teléfono';
+  phone.placeholder = selected.example || (selected.code === '1' && selected.areaCodes ? `${selected.areaCodes[0]} 555 0123` : 'Número de teléfono');
   clearError();
 }
 

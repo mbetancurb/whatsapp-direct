@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { countries } from '../browser/phone';
+import { countryGroups, countryOptionLabel, customCountry } from '../browser/phone';
 ---
 <!doctype html>
 <html lang="es">
@@ -33,7 +33,12 @@ import { countries } from '../browser/phone';
             <span id="country-display" aria-hidden="true">🇨🇴 +57</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             <select id="country" aria-label="País e indicativo internacional" title="Colombia">
-              {countries.map((country) => <option value={country.id} selected={country.id === 'CO'}>{country.flag} {country.name}{country.code ? ' (+' + country.code + ')' : ''}</option>)}
+              {countryGroups.map(group => (
+                <optgroup label={group.label}>
+                  {group.countries.map(country => <option value={country.id} selected={country.id === 'CO'}>{countryOptionLabel(country)}</option>)}
+                </optgroup>
+              ))}
+              <option value={customCountry.id}>{countryOptionLabel(customCountry)}</option>
             </select>
           </div>
           <span class="field-divider" aria-hidden="true"></span>
