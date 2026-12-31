@@ -117,18 +117,6 @@ textarea {resize:vertical;min-height:90px;margin-bottom:17px}
 .field-error{color:var(--error);font-size:.875rem;line-height:1.4;margin-top:9px}
 .privacy{margin-top:21px;gap:7px;justify-content:center;font-size:.8125rem;line-height:1.4;color:var(--muted);text-align:center}
 .privacy svg{color:var(--accent);flex:none}
-.search-content {width:100%;max-width:456px;margin-top:64px;line-height:1.65;font-size:.95rem;color:var(--muted)}
-.search-content h2 {color:var(--text);font-size:1.25rem;line-height:1.3;font-weight:720;letter-spacing:-.025em;margin:0 0 14px}
-.how-steps {list-style:decimal;margin:0;padding-left:1.35rem}
-.how-steps li {padding-left:4px;margin:0 0 10px}
-.how-steps li::marker {color:var(--accent);font-weight:650}
-.how-steps strong {color:var(--text);font-weight:650}
-.faq {margin-top:34px}
-.faq details {border-top:1px solid var(--border);padding:12px 0}
-.faq details:last-child {border-bottom:1px solid var(--border)}
-.faq summary {cursor:pointer;color:var(--text);font-weight:600;font-size:.95rem}
-.faq summary::marker {color:var(--accent)}
-.faq details p {margin:9px 0 0}
 .text-link {color:var(--accent);font-weight:650;text-underline-offset:4px}
 .recovery-link {display:inline-block;margin-top:20px}
 @media(max-width:480px){
@@ -140,6 +128,5 @@ textarea {resize:vertical;min-height:90px;margin-bottom:17px}
   .chat-card{padding:19px;margin-top:30px}
   .country-control{width:103px}
   #phone{font-size:1rem;padding:0 11px}
-  .search-content{margin-top:45px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

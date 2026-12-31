@@ -28,7 +28,8 @@ const structured = html.match(/<script\b[^>]*type=["']application\/ld\+json["'][
 assert.ok(structured, 'JSON-LD is required in the initial HTML');
 assert.deepEqual(JSON.parse(structured[1]), expected.structuredData);
 assert.equal((html.match(/<h1\b/gi) || []).length, 1);
-assert.match(html, /Preguntas frecuentes/);
+assert.doesNotMatch(html, /class=["']search-content["']|id=["'](?:how|faq)-title["']/i);
+assert.match(html, /<form\b[^>]*\bid=["']chat-form["']/i);
 assert.equal(await read('robots.txt'), robotsText(site));
 assert.equal(await read('sitemap.xml'), sitemapXml(site));
 const notFound = await read('404.html');
