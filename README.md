@@ -1,2 +1,36 @@
-# whatsapp-direct
-Start a WhatsApp chat without saving a phone number. Built with Astro and TypeScript.
+# directo. — whatsapp-direct
+
+A small, static web tool to start a WhatsApp chat without adding a phone number to your contacts.
+
+## Development
+
+Requires Node.js 22.18+ (Node 24 recommended).
+
+```sh
+npm install
+npm run dev
+npm run check
+npm run build
+```
+
+Astro, TypeScript, Tailwind CSS and Cloudflare Workers Static Assets. No backend, database, analytics, trackers, or third-party phone-number validation libraries.
+
+## Deployment
+
+The static build goes to `dist/`. The Cloudflare Worker is configured by `wrangler.jsonc` with static assets only. For manual deployment with an authenticated Wrangler session:
+
+```sh
+npm run deploy
+```
+
+For Cloudflare Workers Builds with GitHub: use `npm run check && npm run build` as the build command and `npx wrangler deploy` as the deploy command.
+
+## Validation and privacy
+
+The validation functions in `src/browser/phone.ts` use a maintained list of common country codes and national-length rules, with a custom country-code option. They perform structural checks and enforce the 15-digit international limit. They cannot tell whether a number is assigned or has an active WhatsApp account. The country list can be extended without any dependency changes.
+
+Only clicking “Abrir WhatsApp” navigates to the official `https://wa.me/` click-to-chat URL, with optional URL-encoded text. Phone numbers and messages are not persisted or sent to this website's server. Once users navigate to WhatsApp, WhatsApp receives and processes the number/message according to its own terms.
+
+Security headers are declared in `public/_headers`. Scripts and styles are served from the same origin.
+
+Unit tests use the built-in Node.js test runner.
