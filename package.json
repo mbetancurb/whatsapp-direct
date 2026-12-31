@@ -10,7 +10,8 @@
     "compile": "tsc -p tsconfig.browser.json",
     "dev": "pnpm run compile && astro dev",
     "check": "tsc -p tsconfig.browser.json --noEmit && pnpm test",
-    "build": "pnpm run compile && astro build",
+    "build": "pnpm run compile && astro build && pnpm run test:seo",
+    "test:seo": "node scripts/verify-seo.mjs",
     "preview": "astro preview",
     "test": "node --test tests/*.test.mjs",
     "deploy": "pnpm run check && pnpm run build && wrangler deploy"

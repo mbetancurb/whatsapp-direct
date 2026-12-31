@@ -40,3 +40,11 @@ Only clicking “Abrir WhatsApp” navigates to the official `https://wa.me/` cl
 Security headers are declared in `public/_headers`. Scripts and styles are served from the same origin.
 
 Unit tests use the built-in Node.js test runner.
+
+## Search engine optimization
+
+- Production origin: `https://whatsapp-direct.mbetancur.workers.dev/`. Change `site` in `astro.config.mjs` if the production domain changes; canonical URLs, share image URLs, structured data, robots.txt and the sitemap derive from that origin.
+- `src/lib/seo.ts` centralizes the home page metadata, Schema.org WebSite/WebPage/WebApplication graph and crawler endpoints.
+- The home page contains a Spanish how-to guide and FAQs in its initial HTML. The branded `404.html` is excluded from indexing.
+- The build includes `pnpm run test:seo`, which checks the generated HTML, canonical URL, metadata, schema, robots.txt, sitemap.xml, 404 and share image.
+- Google Search Console: verify the production URL-prefix property with the HTML tag in the home page, submit `sitemap.xml` and inspect the canonical URL. If migrating domains, update the site origin, configure redirects and verify the new property. Indexing and ranking are at the discretion of search engines.

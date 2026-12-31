@@ -1,17 +1,39 @@
 ---
 import '../styles/global.css';
 import { countryGroups, countryOptionLabel, customCountry } from '../browser/phone';
+import { homeSeo, homeTitle, homeDescription, siteName, socialImageAlt } from '../lib/seo';
+const seo = homeSeo(Astro.site);
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Inicia una conversación de WhatsApp sin guardar el número en tus contactos. Rápido, gratuito y sin registro." />
+    <title>{homeTitle}</title>
+    <meta name="description" content={homeDescription} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={seo.canonical} />
+    <meta name="google-site-verification" content="CjW4ZWJMXGAQ5ZytCMZX1kv3_4UWMYDJCGM0nUkO0aw" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content={homeTitle} />
+    <meta property="og:description" content={homeDescription} />
+    <meta property="og:url" content={seo.canonical} />
+    <meta property="og:image" content={seo.image} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={homeTitle} />
+    <meta name="twitter:description" content={homeDescription} />
+    <meta name="twitter:image" content={seo.image} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
     <meta name="theme-color" content="#f8faf9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#101713" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>directo. · Escribe por WhatsApp sin guardar el número</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(seo.structuredData).replace(/</g, '\\u003c')}></script>
   </head>
   <body>
     <header class="site-header flex items-center">
@@ -67,6 +89,35 @@ import { countryGroups, countryOptionLabel, customCountry } from '../browser/pho
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11"/><path d="m9 12 2 2 4-4"/></svg>
         <span>Sin registro. No almacenamos números ni mensajes.</span>
       </div>
+
+      <section class="search-content" aria-labelledby="how-title">
+        <h2 id="how-title">Cómo enviar un WhatsApp sin guardar el número</h2>
+        <ol class="how-steps">
+          <li>Selecciona el país o indicativo internacional de la persona.</li>
+          <li>Escribe o pega su número de teléfono. Directo elimina los espacios automáticamente. Si quieres, agrega un mensaje.</li>
+          <li>Pulsa <strong>Abrir WhatsApp</strong> para iniciar el chat y enviar el mensaje desde WhatsApp.</li>
+        </ol>
+        <div class="faq" aria-labelledby="faq-title">
+          <h2 id="faq-title">Preguntas frecuentes</h2>
+          <details>
+            <summary>¿Necesito agregar el número a mis contactos?</summary>
+            <p>No. Directo abre una conversación mediante el enlace oficial de WhatsApp, sin que tengas que guardar el teléfono en tu agenda. La persona debe tener una cuenta activa de WhatsApp.</p>
+          </details>
+          <details>
+            <summary>¿Funciona en el celular y en el computador?</summary>
+            <p>Sí. Puedes usar la herramienta desde el navegador del celular o del computador. WhatsApp te permitirá continuar en su aplicación o en WhatsApp Web, según tu dispositivo y configuración.</p>
+          </details>
+          <details>
+            <summary>¿Puedo usar un número de otro país?</summary>
+            <p>Sí. Selecciona el país y pega el número con o sin su indicativo. Directo incluye los países de América, España y Reino Unido, entre otros. Si el país no aparece, utiliza la opción «Otro país» e introduce su indicativo internacional.</p>
+          </details>
+          <details>
+            <summary>¿Es gratis y qué ocurre con mis datos?</summary>
+            <p>Directo es gratuito, no requiere registro y no guarda números ni mensajes. Al abrir el chat, el número y el mensaje opcional se comparten con WhatsApp. Tú decides si envías el mensaje.</p>
+          </details>
+        </div>
+        <a class="text-link recovery-link" href="#chat-form">Abrir una conversación</a>
+      </section>
     </main>
     <script is:inline type="module" src="/js/main.js"></script>
   </body>
