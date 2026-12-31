@@ -23,7 +23,11 @@ The static build goes to `dist/`. The Cloudflare Worker is configured by `wrangl
 pnpm run deploy
 ```
 
-For Cloudflare Workers Builds with GitHub: use `pnpm run check && pnpm run build` as the build command and `pnpm exec wrangler deploy` as the deploy command.
+Production is deployed automatically by Cloudflare Workers Builds on pushes to the `main` branch of this GitHub repository. The Git integration uses a Cloudflare-managed build token for this project; no GitHub deployment secrets are required.
+
+- Build command: `pnpm run check && pnpm run build`
+- Deploy command: `pnpm exec wrangler deploy`
+- Preview builds are disabled.
 
 ## Validation and privacy
 
