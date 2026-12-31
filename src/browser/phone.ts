@@ -51,6 +51,13 @@ function invalid(error: string, field: 'phone' | 'code' = 'phone'): PhoneResult 
   return { ok: false, error, field };
 }
 
+/** Remove whitespace and non-printing formatting marks found in copied numbers.
+ * Keep all other characters so validation can still reject unexpected input.
+ */
+export function normalizePhoneInput(raw: string): string {
+  return raw.replace(/[\p{White_Space}\u061c\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/gu, '');
+}
+
 export function validatePhone(raw: string, countryId: string, customCode = ''): PhoneResult {
   const country = countries.find((item) => item.id === countryId);
   if (!country) return invalid('Selecciona un país.', 'code');
@@ -62,10 +69,10 @@ export function validatePhone(raw: string, countryId: string, customCode = ''): 
     return invalid('Ingresa un indicativo internacional de 1 a 3 dígitos.', 'code');
   }
 
-  const value = raw.trim().replace(/[\u00a0\u202f]/g, ' ');
+  const value = normalizePhoneInput(raw);
   if (!value) return invalid('Ingresa un número de teléfono.');
-  if (!/^\+?[0-9 ().-]+$/.test(value)) {
-    return invalid('Usa únicamente números, espacios, guiones o paréntesis.');
+  if (!/^\+?[0-9().-]+$/.test(value)) {
+    return invalid('Usa únicamente números, espacios, guiones, puntos, paréntesis o un + inicial.');
   }
 
   const digits = value.replace(/[^0-9]/g, '');

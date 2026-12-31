@@ -1,4 +1,4 @@
-import { buildWhatsAppUrl, countries, validatePhone } from './phone.js';
+import { buildWhatsAppUrl, countries, normalizePhoneInput, validatePhone } from './phone.js';
 
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -40,7 +40,22 @@ function updateCountry(): void {
 }
 
 country.addEventListener('change', updateCountry);
-phone.addEventListener('input', clearError);
+phone.addEventListener('input', () => {
+  const raw = phone.value;
+  const normalized = normalizePhoneInput(raw);
+  if (normalized !== raw) {
+    const start = phone.selectionStart ?? raw.length;
+    const end = phone.selectionEnd ?? start;
+    const direction = phone.selectionDirection ?? 'none';
+    phone.value = normalized;
+    phone.setSelectionRange(
+      normalizePhoneInput(raw.slice(0, start)).length,
+      normalizePhoneInput(raw.slice(0, end)).length,
+      direction,
+    );
+  }
+  clearError();
+});
 customCode.addEventListener('input', clearError);
 message.addEventListener('input', clearError);
 

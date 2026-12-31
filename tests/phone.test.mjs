@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { validatePhone, buildWhatsAppUrl } from '../src/browser/phone.ts';
+import { validatePhone, buildWhatsAppUrl, normalizePhoneInput } from '../src/browser/phone.ts';
 
 const valid = (raw, country, expected, code = '') =>
   assert.deepEqual(validatePhone(raw, country, code), { ok: true, international: expected });
@@ -10,6 +10,22 @@ test('Colombia: local phone, whitespace and international paste', () => {
   valid('+57 (300) 123-4567', 'CO', '573001234567');
   valid('0057 300 123 4567', 'CO', '573001234567');
   valid('604 123 4567', 'CO', '576041234567');
+});
+
+test('remove whitespace and invisible clipboard formatting without changing digits', () => {
+  for (const separator of [' ', '\t', '\r\n', '\u00a0', '\u2007', '\u202f', '\u200b', '\u2060', '\ufeff', '\u200e', '\u200f', '\u202c']) {
+    const raw = `300${separator}123${separator}4567`;
+    assert.equal(normalizePhoneInput(raw), '3001234567');
+    valid(raw, 'CO', '573001234567');
+  }
+  assert.equal(normalizePhoneInput(' +57\u202f(300)\u200b123-4567 '), '+57(300)123-4567');
+  valid(' +57\u202f(300)\u200b123-4567 ', 'CO', '573001234567');
+});
+
+test('normalization does not silently discard invalid characters or mismatched prefixes', () => {
+  assert.equal(normalizePhoneInput('300 abc/1234567'), '300abc/1234567');
+  assert.equal(validatePhone('300 abc/1234567', 'CO').ok, false);
+  assert.equal(validatePhone('+1\u202f202 555 0123', 'CO').ok, false);
 });
 
 test('reject invalid Colombian lengths and non-telephone characters', () => {
