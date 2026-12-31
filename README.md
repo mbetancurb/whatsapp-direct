@@ -4,13 +4,13 @@ A small, static web tool to start a WhatsApp chat without adding a phone number 
 
 ## Development
 
-Requires Node.js 22.18+ (Node 24 recommended).
+Requires Node.js 22.18+ (Node 24 recommended) and pnpm 11.9.0.
 
 ```sh
-npm install
-npm run dev
-npm run check
-npm run build
+pnpm install
+pnpm run dev
+pnpm run check
+pnpm run build
 ```
 
 Astro, TypeScript, Tailwind CSS and Cloudflare Workers Static Assets. No backend, database, analytics, trackers, or third-party phone-number validation libraries.
@@ -20,10 +20,10 @@ Astro, TypeScript, Tailwind CSS and Cloudflare Workers Static Assets. No backend
 The static build goes to `dist/`. The Cloudflare Worker is configured by `wrangler.jsonc` with static assets only. For manual deployment with an authenticated Wrangler session:
 
 ```sh
-npm run deploy
+pnpm run deploy
 ```
 
-For Cloudflare Workers Builds with GitHub: use `npm run check && npm run build` as the build command and `npx wrangler deploy` as the deploy command.
+For Cloudflare Workers Builds with GitHub: use `pnpm run check && pnpm run build` as the build command and `pnpm exec wrangler deploy` as the deploy command.
 
 ## Validation and privacy
 
