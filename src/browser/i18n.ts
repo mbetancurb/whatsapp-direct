@@ -7,6 +7,13 @@ export function getLocale(lang: string): Locale {
   return lang.toLowerCase().split('-')[0] === 'en' ? 'en' : 'es';
 }
 
+/** Recognize only the two language routes; unknown routes belong to the 404 page. */
+export function localeForPath(pathname: string): Locale | undefined {
+  if (pathname === '/') return 'es';
+  if (pathname === '/en/' || pathname === '/en') return 'en';
+  return undefined;
+}
+
 export function otherLocale(locale: Locale): Locale {
   return locale === 'es' ? 'en' : 'es';
 }

@@ -47,6 +47,12 @@ for (const locale of locales) {
   assert.ok(html.includes(text.headingFirst) && html.includes(text.headingAccent));
   assert.ok(html.includes(text.phoneLabel) && html.includes(text.openWhatsApp));
   assert.ok(html.includes(text.privacy) && html.includes(text.messagePlaceholder));
+  for (const key of ['headingFirst', 'headingAccent', 'subtitle', 'phoneLabel', 'messageLabel', 'optional', 'openWhatsApp', 'privacy']) {
+    assert.ok(html.includes(`data-i18n="${key}"`), `Missing live translation target: ${key}`);
+  }
+  for (const id of ['message-toggle-label', 'language-name', 'brand-home']) {
+    assert.ok(html.includes(`id="${id}"`), `Missing navigation control: ${id}`);
+  }
   assert.doesNotMatch(html, /class=["']search-content["']|id=["'](?:how|faq)-title["']/i);
   assert.match(html, /<form\b[^>]*\bid=["']chat-form["']/i);
 
