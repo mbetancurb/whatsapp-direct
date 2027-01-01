@@ -42,13 +42,15 @@ body {
   min-height: 100dvh;
   -webkit-font-smoothing: antialiased;
 }
-.site-header { padding: 27px clamp(22px, 5vw, 64px); }
+.site-header { padding: 27px clamp(22px, 5vw, 64px); justify-content:space-between; gap:12px; }
 .brand {
   display:flex; align-items:center; gap:10px;
   text-decoration:none; color:var(--text); font-size:24px; font-weight:760;
   letter-spacing:-1.4px;
 }
 .brand img { border-radius:10px; }
+.language-switch { display:inline-flex; align-items:center; gap:6px; color:var(--muted); font-weight:600; font-size:.875rem; text-decoration:none; min-height:44px; padding:0 2px; }
+.language-switch:hover { color:var(--accent); }
 .accent { color:var(--accent); }
 .main-shell {
   max-width: 760px; margin: 0 auto;

@@ -45,6 +45,13 @@ Unit tests use the built-in Node.js test runner.
 
 - Production origin: `https://whatsapp-direct.mbetancur.workers.dev/`. Change `site` in `astro.config.mjs` if the production domain changes; canonical URLs, share image URLs, structured data, robots.txt and the sitemap derive from that origin.
 - `src/lib/seo.ts` centralizes the home page metadata, Schema.org WebSite/WebPage/WebApplication graph and crawler endpoints.
-- The home page remains focused on the chat form, with its Spanish heading, description, and metadata in the initial HTML. The branded `404.html` is excluded from indexing.
-- The build includes `pnpm run test:seo`, which checks the generated HTML, canonical URL, metadata, schema, robots.txt, sitemap.xml, 404 and share image.
+- Both localized home pages remain focused on the chat form, with translated headings, descriptions, and metadata in the initial HTML. The branded `404.html` is excluded from indexing.
+- The build includes `pnpm run test:seo`, which checks the generated HTML in both languages, self-canonical URLs, reciprocal hreflang links, metadata, schema, robots.txt, sitemap.xml, 404, share images, and country selectors.
 - Google Search Console: verify the production URL-prefix property with the HTML tag in the home page, submit `sitemap.xml` and inspect the canonical URL. If migrating domains, update the site origin, configure redirects and verify the new property. Indexing and ranking are at the discretion of search engines.
+
+
+## Languages
+
+- Spanish is the default at `/`; English is available at `/en/`. The header links to the other language using a regular navigable link, without cookies, storage, or automatic redirects.
+- Both static pages use the shared `src/components/HomePage.astro` component and `src/browser/i18n.ts` translations. Country names and error messages are localized while the same structural phone validation and country list apply in both languages. Colombia remains the default country.
+- Each language has its own title, description, canonical URL, localized social image, and reciprocal `hreflang` URLs in HTML and the sitemap. The default fallback is Spanish; the static 404 page provides recovery instructions in both languages.

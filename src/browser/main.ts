@@ -1,4 +1,8 @@
-import { buildWhatsAppUrl, countries, normalizePhoneInput, validatePhone } from './phone.js';
+import { buildWhatsAppUrl, countries, countryName, normalizePhoneInput, validatePhone } from './phone.ts';
+import { getLocale, translations } from './i18n.ts';
+
+const locale = getLocale(document.documentElement.lang);
+const text = translations[locale];
 
 function getElement<T extends HTMLElement>(id: string): T {
   const element = document.getElementById(id);
@@ -29,8 +33,8 @@ function updateCountry(): void {
   const selected = countries.find(({ id }) => id === country.value);
   if (!selected) return;
   countryDisplay.textContent = `${selected.flag} +${selected.code}`;
-  country.title = selected.name;
-  phone.placeholder = selected.example || (selected.code === '1' && selected.areaCodes ? `${selected.areaCodes[0]} 555 0123` : 'Número de teléfono');
+  country.title = countryName(selected, locale);
+  phone.placeholder = selected.example || (selected.code === '1' && selected.areaCodes ? `${selected.areaCodes[0]} 555 0123` : text.phoneLabel);
   clearError();
 }
 
@@ -58,14 +62,14 @@ toggle.addEventListener('click', () => {
   messageWrap.hidden = !opening;
   toggle.setAttribute('aria-expanded', String(opening));
   const label = toggle.querySelector('span');
-  if (label) label.textContent = opening ? 'Ocultar mensaje' : 'Agregar un mensaje';
+  if (label) label.textContent = opening ? text.hideMessage : text.addMessage;
   if (opening) message.focus();
 });
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   clearError();
-  const result = validatePhone(phone.value, country.value);
+  const result = validatePhone(phone.value, country.value, locale);
   if (!result.ok) {
     const target = result.field === 'phone' ? phone : country;
     target.setAttribute('aria-invalid', 'true');
